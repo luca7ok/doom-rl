@@ -40,6 +40,14 @@ FetchContent_MakeAvailable(vizdoom yaml-cpp CLI11)
 
 find_package(OpenCV REQUIRED COMPONENTS core imgproc highgui videoio)
 
+if(NOT APPLE)
+  set(CMAKE_CUDA_HOST_COMPILER g++ CACHE FILEPATH "Host compiler for nvcc")
+  enable_language(CUDA)
+endif()
+set(LIBTORCH_DIR "/usr/local/libtorch" CACHE PATH "LibTorch install directory")
+list(APPEND CMAKE_PREFIX_PATH "${LIBTORCH_DIR}")
+find_package(Torch REQUIRED)
+
 add_executable(doom_rl
   src/main.cpp
   src/config/Config.cpp
@@ -67,4 +75,4 @@ target_compile_definitions(doom_rl PRIVATE
   VIZDOOM_IWAD_PATH="${vizdoom_SOURCE_DIR}/src/freedoom2.wad"
   VIZDOOM_SCENARIOS_DIR="${vizdoom_SOURCE_DIR}/scenarios"
 )
-target_link_libraries(doom_rl PRIVATE libvizdoom_static yaml-cpp::yaml-cpp CLI11::CLI11 ${OpenCV_LIBS})
+target_link_libraries(doom_rl PRIVATE libvizdoom_static yaml-cpp::yaml-cpp CLI11::CLI11 ${OpenCV_LIBS} ${TORCH_LIBRARIES})
