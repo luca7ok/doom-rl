@@ -58,6 +58,9 @@ add_executable(doom_rl
   src/env/EnvWrapper.cpp
   src/env/PreprocessEnv.cpp
   src/env/FrameStackEnv.cpp
+  src/network/Convert.cpp
+  src/network/DeepQNetwork.cpp
+  src/memory/ReplayBuffer.cpp
   src/agents/RandomAgent.cpp
   src/agents/AgentRegistry.cpp
   src/app/Cli.cpp
